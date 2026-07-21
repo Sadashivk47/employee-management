@@ -1,0 +1,6 @@
+{
+  "name": "Employee Management System",
+  "description": "A comprehensive internal admin panel for human resources and operations staff to manage employee records, contact information, personal details, and employment statuses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
