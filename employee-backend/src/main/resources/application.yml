@@ -2,9 +2,9 @@ spring:
   application:
     name: ems
   datasource:
-    url: jdbc:postgresql://localhost:5432/employee_db
-    username: postgres
-    password: "1234"
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/employee_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:1234}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -13,11 +13,11 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+        # Removed the dialect property to fix your previous warning
 
 jwt:
-  secret: ${JWT_SECRET:8a4a7b9e023e9a5c8849312389148d90e2cf948c2a939f5c4f2bb7f5491176bc} # Default 256-bit hex key for local testing
-  expiration: ${JWT_EXPIRATION:86400000} # 24 hours in ms
+  secret: ${JWT_SECRET:8a4a7b9e023e9a5c8849312389148d90e2cf948c2a939f5c4f2bb7f5491176bc}
+  expiration: ${JWT_EXPIRATION:86400000}
 
 server:
   port: ${PORT:8080}
